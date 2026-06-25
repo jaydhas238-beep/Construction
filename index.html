@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABCD Constructions</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:#050505;
+  color:white;
+  overflow-x:hidden;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+:root{
+  --gold:#d4af37;
+  --dark:#050505;
+  --soft:#111;
+}
+
+/* NAVBAR */
+nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  padding:22px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:1000;
+  background:rgba(0,0,0,0.55);
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid rgba(212,175,55,0.2);
+}
+
+.logo{
+  font-family:'Playfair Display',serif;
+  font-size:28px;
+  color:var(--gold);
+  letter-spacing:1px;
+  text-shadow:0 0 20px rgba(212,175,55,.5);
+}
+
+nav ul{
+  display:flex;
+  gap:30px;
+  list-style:none;
+}
+
+nav ul li a{
+  color:white;
+  text-decoration:none;
+  font-size:15px;
+  transition:.3s;
+}
+
+nav ul li a:hover{
+  color:var(--gold);
+}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  background:
+  linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.9)),
+  url("https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1600&q=80");
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  align-items:center;
+  padding:0 8%;
+}
+
+.hero-content{
+  max-width:800px;
+  animation:fadeUp 1.2s ease;
+}
+
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:70px;
+  line-height:1.1;
+  color:white;
+  text-shadow:0 8px 35px rgba(0,0,0,.9);
+}
+
+.hero h1 span{
+  color:var(--gold);
+  text-shadow:0 0 25px rgba(212,175,55,.6);
+}
+
+.hero p{
+  margin:25px 0;
+  font-size:18px;
+  color:#ddd;
+  max-width:650px;
+  line-height:1.8;
+}
+
+.buttons{
+  display:flex;
+  gap:18px;
+  flex-wrap:wrap;
+}
+
+.btn{
+  padding:15px 32px;
+  border-radius:40px;
+  text-decoration:none;
+  font-weight:600;
+  transition:.4s;
+}
+
+.gold-btn{
+  background:linear-gradient(135deg,#d4af37,#9b7a18);
+  color:black;
+  box-shadow:0 0 25px rgba(212,175,55,.5);
+}
+
+.gold-btn:hover{
+  transform:translateY(-5px);
+  box-shadow:0 0 40px rgba(212,175,55,.9);
+}
+
+.dark-btn{
+  border:1px solid var(--gold);
+  color:var(--gold);
+  box-shadow:0 0 15px rgba(212,175,55,.2);
+}
+
+.dark-btn:hover{
+  background:var(--gold);
+  color:black;
+}
+
+/* COMMON */
+section{
+  padding:100px 8%;
+}
+
+.section-title{
+  text-align:center;
+  margin-bottom:60px;
+}
+
+.section-title h2{
+  font-family:'Playfair Display',serif;
+  font-size:48px;
+  color:var(--gold);
+  text-shadow:0 0 20px rgba(212,175,55,.4);
+}
+
+.section-title p{
+  color:#aaa;
+  margin-top:12px;
+}
+
+/* ABOUT */
+.about{
+  background:#080808;
+}
+
+.about-box{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:50px;
+  align-items:center;
+}
+
+.about img{
+  width:100%;
+  border-radius:25px;
+  box-shadow:0 0 45px rgba(212,175,55,.25);
+}
+
+.about-text h3{
+  font-size:36px;
+  color:white;
+  margin-bottom:20px;
+}
+
+.about-text p{
+  color:#ccc;
+  line-height:1.9;
+  margin-bottom:18px;
+}
+
+/* SERVICES */
+.services{
+  background:#050505;
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:30px;
+}
+
+.card{
+  background:linear-gradient(145deg,#101010,#050505);
+  border:1px solid rgba(212,175,55,.25);
+  padding:35px;
+  border-radius:25px;
+  transition:.4s;
+  box-shadow:0 20px 45px rgba(0,0,0,.5);
+}
+
+.card:hover{
+  transform:translateY(-12px);
+  box-shadow:0 0 45px rgba(212,175,55,.35);
+}
+
+.card h3{
+  color:var(--gold);
+  margin-bottom:15px;
+  font-size:24px;
+}
+
+.card p{
+  color:#bbb;
+  line-height:1.7;
+}
+
+/* PROJECTS */
+.projects{
+  background:#080808;
+}
+
+.project-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:30px;
+}
+
+.project{
+  position:relative;
+  overflow:hidden;
+  border-radius:25px;
+  height:330px;
+  box-shadow:0 0 35px rgba(0,0,0,.8);
+}
+
+.project img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:.5s;
+}
+
+.project:hover img{
+  transform:scale(1.12);
+}
+
+.project-info{
+  position:absolute;
+  bottom:0;
+  width:100%;
+  padding:25px;
+  background:linear-gradient(transparent,rgba(0,0,0,.95));
+}
+
+.project-info h3{
+  color:var(--gold);
+  font-size:24px;
+}
+
+/* WHY */
+.why{
+  background:
+  linear-gradient(rgba(0,0,0,.88),rgba(0,0,0,.9)),
+  url("https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1600&q=80");
+  background-size:cover;
+  background-attachment:fixed;
+}
+
+.why-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:25px;
+  text-align:center;
+}
+
+.why-item{
+  padding:35px 20px;
+  border-radius:20px;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(212,175,55,.25);
+  backdrop-filter:blur(10px);
+}
+
+.why-item h3{
+  color:var(--gold);
+  font-size:32px;
+}
+
+.why-item p{
+  margin-top:10px;
+  color:#ccc;
+}
+
+/* CONTACT */
+.contact{
+  background:#050505;
+  text-align:center;
+}
+
+.contact h2{
+  font-family:'Playfair Display',serif;
+  font-size:48px;
+  color:var(--gold);
+}
+
+.contact p{
+  color:#ccc;
+  margin:20px auto 35px;
+  max-width:650px;
+  line-height:1.8;
+}
+
+/* FOOTER */
+footer{
+  padding:25px;
+  text-align:center;
+  background:#000;
+  color:#aaa;
+  border-top:1px solid rgba(212,175,55,.25);
+}
+
+/* WHATSAPP */
+.whatsapp{
+  position:fixed;
+  bottom:25px;
+  right:25px;
+  background:#25D366;
+  color:white;
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:30px;
+  text-decoration:none;
+  box-shadow:0 0 25px rgba(37,211,102,.7);
+  z-index:999;
+}
+
+/* ANIMATION */
+@keyframes fadeUp{
+  from{
+    opacity:0;
+    transform:translateY(50px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.reveal{
+  animation:fadeUp 1s ease both;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav ul{
+    display:none;
+  }
+
+  .hero h1{
+    font-size:45px;
+  }
+
+  .about-box,
+  .cards,
+  .project-grid,
+  .why-grid{
+    grid-template-columns:1fr;
+  }
+
+  section{
+    padding:80px 6%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">ABCD</div>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>Building <span>Luxury Spaces</span> With Strength & Style</h1>
+    <p>
+      ABCD Constructions delivers premium residential, commercial and industrial construction with modern design, strong engineering and luxury finishing.
+    </p>
+    <div class="buttons">
+      <a href="#projects" class="btn gold-btn">View Projects</a>
+      <a href="#contact" class="btn dark-btn">Get Free Quote</a>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="section-title">
+    <h2>About Us</h2>
+    <p>Premium construction solutions for modern lifestyles</p>
+  </div>
+
+  <div class="about-box">
+    <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80">
+
+    <div class="about-text">
+      <h3>We Turn Your Vision Into Reality</h3>
+      <p>
+        We are a professional construction company focused on luxury homes, villas, commercial spaces, renovations and turnkey projects.
+      </p>
+      <p>
+        From planning to final finishing, our team ensures strong quality, elegant design and timely delivery.
+      </p>
+      <a href="#contact" class="btn gold-btn">Start Your Project</a>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="section-title">
+    <h2>Our Services</h2>
+    <p>Complete construction services under one roof</p>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <h3>Luxury Homes</h3>
+      <p>Premium bungalow, villa and modern home construction with high-end finishing.</p>
+    </div>
+
+    <div class="card">
+      <h3>Commercial Projects</h3>
+      <p>Shops, offices, showrooms and commercial buildings with modern planning.</p>
+    </div>
+
+    <div class="card">
+      <h3>Renovation</h3>
+      <p>Transform old spaces into rich, modern and attractive properties.</p>
+    </div>
+
+    <div class="card">
+      <h3>Interior Work</h3>
+      <p>Elegant interiors, false ceiling, lighting, flooring and premium decor.</p>
+    </div>
+
+    <div class="card">
+      <h3>Turnkey Projects</h3>
+      <p>Complete project handling from design, material, labour to final handover.</p>
+    </div>
+
+    <div class="card">
+      <h3>Project Management</h3>
+      <p>Professional supervision, quality checking and timely construction delivery.</p>
+    </div>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <div class="section-title">
+    <h2>Featured Projects</h2>
+    <p>Our premium construction work</p>
+  </div>
+
+  <div class="project-grid">
+    <div class="project">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80">
+      <div class="project-info">
+        <h3>Luxury Villa</h3>
+        <p>Premium residential project</p>
+      </div>
+    </div>
+
+    <div class="project">
+      <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80">
+      <div class="project-info">
+        <h3>Commercial Tower</h3>
+        <p>Modern business space</p>
+      </div>
+    </div>
+
+    <div class="project">
+      <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=80">
+      <div class="project-info">
+        <h3>Modern Home</h3>
+        <p>Elegant family residence</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="section-title">
+    <h2>Why Choose Us</h2>
+    <p>Trusted quality with luxury finishing</p>
+  </div>
+
+  <div class="why-grid">
+    <div class="why-item">
+      <h3>10+</h3>
+      <p>Years Experience</p>
+    </div>
+
+    <div class="why-item">
+      <h3>150+</h3>
+      <p>Projects Completed</p>
+    </div>
+
+    <div class="why-item">
+      <h3>100%</h3>
+      <p>Quality Focus</p>
+    </div>
+
+    <div class="why-item">
+      <h3>24/7</h3>
+      <p>Support</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Let’s Build Something Premium</h2>
+  <p>
+    Planning a home, villa, commercial space or renovation? Contact us today for a free consultation.
+  </p>
+  <a href="https://wa.me/7972219776?text=Hello%20I%20want%20to%20discuss%20a%20construction%20project" class="btn gold-btn">
+    Contact on WhatsApp
+  </a>
+</section>
+
+<footer>
+  © 2026 ABCD Constructions. All Rights Reserved.
+</footer>
+
+<a class="whatsapp" href="https://wa.me/7972219776">✆</a>
+
+</body>
+</html>
